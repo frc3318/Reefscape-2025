@@ -46,6 +46,11 @@ public class ShooterSubsystem extends SubsystemBase {
         isMotorMoving = (speed != 0);
     }
 
+    public Command stop()
+    {
+        return Commands.runOnce(() -> ShooterSubsystem.set(0), this);
+    }
+
     public boolean getShooterMoving()
     {
         return isMotorMoving;

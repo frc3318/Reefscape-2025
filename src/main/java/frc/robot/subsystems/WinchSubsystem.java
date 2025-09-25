@@ -13,7 +13,7 @@ public class WinchSubsystem extends SubsystemBase {
     public Command doHang()
     {
         return Commands.startEnd(
-            () -> WinchSubsystem.set(-0.7), 
+            () -> WinchSubsystem.set(-1.0), 
             () -> WinchSubsystem.set(0), 
             this
         );
@@ -22,10 +22,15 @@ public class WinchSubsystem extends SubsystemBase {
     public Command resetHang()
     {
         return Commands.startEnd(
-            () -> WinchSubsystem.set(0.7), 
+            () -> WinchSubsystem.set(1.0), 
             () -> WinchSubsystem.set(0), 
             this
         );
+    }
+
+    public Command stop()
+    {
+        return Commands.runOnce(() -> WinchSubsystem.set(0), this);
     }
 
     public static void set(double speed)

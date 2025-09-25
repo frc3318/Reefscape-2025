@@ -4,6 +4,7 @@ import java.util.Map;
 
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.shuffleboard.*;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.cameraserver.CameraServer;
@@ -64,6 +65,7 @@ public class Dashboard {
     public Dashboard()
     {
         autoChooser = AutoBuilder.buildAutoChooser();
+        SmartDashboard.putData("Auto Mode", autoChooser);
 
         SwerveModule[] modules = swerve.mSwerveMods;
         SwerveData swerveData = new SwerveData();

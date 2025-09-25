@@ -211,7 +211,7 @@ public class Swerve extends SubsystemBase {
         LimelightHelpers.SetRobotOrientation("", m_PoseEstimator.getEstimatedPosition().getRotation().getDegrees(), 0, 0, 0, 0, 0);
         LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("");
 
-        
+        /* 
         if(mt1.tagCount != 0)
         {
             m_PoseEstimator.setVisionMeasurementStdDevs(VecBuilder.fill(.7,.7,9999999));
@@ -220,6 +220,7 @@ public class Swerve extends SubsystemBase {
                mt1.timestampSeconds
            );
         }
+           */
 
         DogLog.log("Pose/Pose", getPose());
         DogLog.log("Pose/Gyro/Heading", getHeading().getDegrees());

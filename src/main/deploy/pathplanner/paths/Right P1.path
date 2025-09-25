@@ -31,7 +31,14 @@
   "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "Extake",
+      "waypointRelativePos": 0.95,
+      "endWaypointRelativePos": 1.0,
+      "command": null
+    }
+  ],
   "globalConstraints": {
     "maxVelocity": 3.0,
     "maxAcceleration": 3.0,
@@ -48,7 +55,7 @@
   "folder": "Right Coral",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 179.38793436981663
+    "rotation": 0.0
   },
   "useDefaultConstraints": true
 }

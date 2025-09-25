@@ -49,6 +49,11 @@ public class RobotContainer {
         .withLogExtras(true)
 	);
 
+	new EventTrigger("Extake").onTrue(new InstantCommand(() -> s_Shooter.set(-0.7)));
+	new EventTrigger("extake34").onTrue(new InstantCommand(() -> s_Shooter.set(-0.7)));
+	new EventTrigger("extake34").onFalse(new InstantCommand(() -> s_Shooter.set(0)));
+	new EventTrigger("Extake").onFalse(new InstantCommand(() -> s_Shooter.set(0)));
+
     s_Swerve.setDefaultCommand(
         new TeleopSwerve(
             s_Swerve,
@@ -68,20 +73,21 @@ public class RobotContainer {
 
 	private void configureButtonBindings()
 	{
-		final Trigger lowShooter = driver.a();
-		final Trigger highShooter = driver.x();
-		final Trigger resetShooter = driver.y();
-		final Trigger doHang = driver.leftBumper();
-		final Trigger resetHang = driver.rightBumper();
+		final Trigger lowShooter = driver.leftBumper();
+		final Trigger highShooter = driver.rightBumper();
+		final Trigger resetShooter = driver.rightTrigger();
+		final Trigger doHang = driver.x();
+		final Trigger resetHang = driver.b();
 
 		lowShooter.onTrue(s_Shooter.lowShoot());
+		lowShooter.onFalse(s_Shooter.stop());
 		highShooter.onTrue(s_Shooter.highShooter());
+		highShooter.onFalse(s_Shooter.stop());
 		resetShooter.onTrue(s_Shooter.resetShooter());
+		resetShooter.onFalse(s_Shooter.stop());
 		doHang.onTrue(s_Winch.doHang());
+		doHang.onFalse(s_Winch.stop());
 		resetHang.onTrue(s_Winch.resetHang());
-
-		new EventTrigger("Extake").onTrue(new InstantCommand(() -> s_Shooter.lowShoot()));
-		// this is because pathplanner is broken, don't ask me why we need two for it to actually shoot in Auton
-		new EventTrigger("extake34").onTrue(new InstantCommand(() -> s_Shooter.lowShoot()));
+		resetHang.onFalse(s_Winch.stop());
 	}
 }
